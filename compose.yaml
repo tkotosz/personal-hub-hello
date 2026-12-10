@@ -1,0 +1,102 @@
+# hello's containers. They join the platform's network (personal-hub must be running), where
+# the gateways reach `hello:8080` and the collector reads its logs and metrics.
+name: personal-hub-hello
+
+x-logging: &logging
+  driver: json-file
+  options: { max-size: 10m, max-file: "3" }
+
+x-environment: &environment
+  APP_SECRET: ${APP_SECRET}
+  # From the platform's bin/add-service (written into .env).
+  DATABASE_URL: ${DATABASE_URL}
+  MESSAGE_BROKER_DSN: ${MESSAGE_BROKER_URL}/events
+  MESSAGE_BROKER_HOST: message-broker
+  OTEL_PHP_AUTOLOAD_ENABLED: "true"
+  OTEL_SERVICE_NAME: hello
+  OTEL_TRACES_EXPORTER: otlp
+  OTEL_METRICS_EXPORTER: none
+  OTEL_LOGS_EXPORTER: none
+  OTEL_EXPORTER_OTLP_PROTOCOL: http/json
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://telemetry-collector:4318
+  OTEL_PROPAGATORS: tracecontext
+
+services:
+  # Runs the migrations and declares the events exchange, then exits; hello starts after it.
+  hello-migrate:
+    build: { context: ., target: prod, additional_contexts: { sdk: sdk/php } }
+    image: ${IMAGE_NAME_PREFIX:-personal-hub/}hello:${IMAGE_TAG:-latest}
+    command: sh -c 'bin/console doctrine:migrations:migrate --no-interaction --allow-no-migration && bin/console messenger:setup-transports events'
+    environment: *environment
+    healthcheck: { disable: true }
+    logging: *logging
+
+  hello:
+    restart: unless-stopped
+    image: ${IMAGE_NAME_PREFIX:-personal-hub/}hello:${IMAGE_TAG:-latest}
+    environment: *environment
+    labels:
+      # Its GraphQL endpoints, for the platform's bin/compose-schema.
+      personal-hub.subgraph: hello
+      personal-hub.subgraph.admin: http://hello:8080/graphql/admin
+      personal-hub.subgraph.public: http://hello:8080/graphql/public
+      # Its /metrics port, for the platform's collector.
+      personal-hub.metrics: "8080"
+    depends_on:
+      hello-migrate: { condition: service_completed_successfully }
+    logging: *logging
+
+  # Sends outbox events to the broker and runs the service's scheduled jobs.
+  hello-worker:
+    restart: unless-stopped
+    image: ${IMAGE_NAME_PREFIX:-personal-hub/}hello:${IMAGE_TAG:-latest}
+    command: bin/console messenger:consume outbox scheduler_default --no-interaction
+    environment:
+      <<: *environment
+      # A long-running worker exports each span as it ends (batches would wait for the next one).
+      OTEL_PHP_TRACES_PROCESSOR: simple
+    healthcheck: { disable: true }
+    depends_on:
+      hello-migrate: { condition: service_completed_successfully }
+    logging: *logging
+
+  # One-off: tests and static analysis against the mounted source (make test / make lint).
+  hello-dev:
+    build: { context: ., target: dev, additional_contexts: { sdk: sdk/php } }
+    image: personal-hub/hello-dev
+    profiles: [tools]
+    user: ${HOST_UID:-1000}:${HOST_GID:-1000}
+    environment:
+      <<: *environment
+      APP_ENV: test
+      COMPOSER_HOME: /tmp/composer
+    volumes:
+      - .:/app
+      - ./sdk/php:/sdk
+    logging: *logging
+
+  # One-off: the end-to-end check through the platform (make e2e).
+  e2e:
+    build: tests/e2e
+    image: personal-hub/hello-e2e
+    profiles: [tools]
+    network_mode: host
+    extra_hosts:
+      - ${ADMIN_HOST:-admin.localhost}:127.0.0.1
+      - ${AUTH_HOST:-auth.localhost}:127.0.0.1
+      - ${API_HOST:-api.localhost}:127.0.0.1
+      - ${GRAFANA_HOST:-grafana.localhost}:127.0.0.1
+    environment:
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      ADMIN_HOST: ${ADMIN_HOST}
+      API_HOST: ${API_HOST}
+      GRAFANA_HOST: ${GRAFANA_HOST}
+      MESSAGE_BROKER_USER: ${PLATFORM_BROKER_USER}
+      MESSAGE_BROKER_PASSWORD: ${PLATFORM_BROKER_PASSWORD}
+    logging: *logging
+
+networks:
+  default:
+    name: personal-hub_default
+    external: true

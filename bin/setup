@@ -1,0 +1,22 @@
+#!/usr/bin/env sh
+# Local setup: creates .env with an app secret, the login details the end-to-end check needs
+# (from personal-hub's .env), and hello's database and broker user (personal-hub's
+# bin/add-service). Needs personal-hub beside this repository, running. Safe to run again:
+# an existing .env is kept.
+set -eu
+cd "$(dirname "$0")/.."
+platform=${PLATFORM_DIR:-../personal-hub}
+if [ ! -f "$platform/bin/add-service" ]; then
+  echo "personal-hub not found at $platform (set PLATFORM_DIR)." >&2; exit 1
+fi
+if [ -f .env ]; then exit 0; fi
+
+value() { grep "^$1=" "$platform/.env" | cut -d= -f2-; }
+sed \
+  -e "s|^APP_SECRET=.*|APP_SECRET=$(openssl rand -hex 24)|" \
+  -e "s|^ADMIN_EMAIL=.*|ADMIN_EMAIL=$(value ADMIN_EMAIL)|" \
+  -e "s|^ADMIN_PASSWORD=.*|ADMIN_PASSWORD=$(value ADMIN_PASSWORD)|" \
+  -e "s|^PLATFORM_BROKER_USER=.*|PLATFORM_BROKER_USER=$(value MESSAGE_BROKER_USER)|" \
+  -e "s|^PLATFORM_BROKER_PASSWORD=.*|PLATFORM_BROKER_PASSWORD=$(value MESSAGE_BROKER_PASSWORD)|" \
+  .env.example > .env
+"$platform/bin/add-service" hello "$PWD/.env"

@@ -14,6 +14,12 @@ framework:
                 options:
                     exchange: { name: events, type: topic }
                     queues: []
+                    # The broker user may use only `events` and names starting with `hello.`
+                    # (the platform's bin/add-service), so Messenger's delay exchange and queues
+                    # get the service's prefix instead of the shared defaults.
+                    delay:
+                        exchange_name: hello.delays
+                        queue_name_pattern: 'hello.delay_%%exchange_name%%_%%routing_key%%_%%delay%%'
             failed:
                 dsn: 'doctrine://default?queue_name=failed&table_name=messenger_messages&auto_setup=false'
                 serializer: PersonalHub\Sdk\Events\CloudEventSerializer
