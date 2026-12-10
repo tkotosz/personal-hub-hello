@@ -10,8 +10,11 @@ FROM base AS dev
 ENV APP_ENV=dev
 
 FROM base AS prod
-# The shared package (Compose passes sdk/php as the "sdk" build context).
-COPY --from=sdk . /sdk
+# The shared packages, until they are on Packagist and GitHub: Compose passes each folder as a
+# build context, and composer.json takes them from /packages (path repositories).
+COPY --from=graphql-federation . /packages/graphql-federation
+COPY --from=cloudevents-outbox . /packages/cloudevents-outbox
+COPY --from=personal-hub-sdk . /packages/personal-hub-sdk
 COPY composer.json composer.lock symfony.lock ./
 RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist --no-progress
 COPY . .

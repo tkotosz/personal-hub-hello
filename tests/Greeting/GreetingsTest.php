@@ -37,13 +37,13 @@ final class GreetingsTest extends KernelTestCase
      */
     private function admin(string $query, array $variables = []): array
     {
-        return $this->schemas->admin()->execute(['query' => $query, 'variables' => $variables], []);
+        return $this->schemas->admin()->execute($query, $variables);
     }
 
     /** @return array<string, mixed> */
     private function public(string $query): array
     {
-        return $this->schemas->public()->execute(['query' => $query], []);
+        return $this->schemas->public()->execute($query);
     }
 
     private function create(string $message): string

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http;
 
 use App\Greeting\GreetingSchemas;
+use Tkotosz\GraphQLFederation\Subgraph;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Attribute\AsController;
@@ -27,7 +28,7 @@ final class GraphQLController
     {
         $body = self::body($request);
 
-        return $body === null ? self::badRequest() : new JsonResponse($this->schemas->admin()->execute($body, []));
+        return $body === null ? self::badRequest() : new JsonResponse(self::execute($this->schemas->admin(), $body));
     }
 
     #[Route('/graphql/public', methods: ['POST'])]
@@ -35,7 +36,20 @@ final class GraphQLController
     {
         $body = self::body($request);
 
-        return $body === null ? self::badRequest() : new JsonResponse($this->schemas->public()->execute($body, []));
+        return $body === null ? self::badRequest() : new JsonResponse(self::execute($this->schemas->public(), $body));
+    }
+
+    /**
+     * @param array<string, mixed> $body the decoded JSON body, with a string `query`
+     * @return array<string, mixed>
+     */
+    private static function execute(Subgraph $subgraph, array $body): array
+    {
+        return $subgraph->execute(
+            (string) $body['query'],
+            is_array($body['variables'] ?? null) ? $body['variables'] : null,
+            is_string($body['operationName'] ?? null) ? $body['operationName'] : null,
+        );
     }
 
     /** @return ?array<string, mixed> */

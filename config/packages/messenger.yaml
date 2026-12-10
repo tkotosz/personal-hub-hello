@@ -6,11 +6,11 @@ framework:
         transports:
             outbox:
                 dsn: 'doctrine://default?queue_name=outbox&table_name=messenger_messages&auto_setup=false'
-                serializer: PersonalHub\Sdk\Events\CloudEventSerializer
+                serializer: Tkotosz\CloudEventsOutbox\Messenger\CloudEventSerializer
                 retry_strategy: { max_retries: 5, delay: 1000, multiplier: 3 }
             events:
                 dsn: '%env(MESSAGE_BROKER_DSN)%'
-                serializer: PersonalHub\Sdk\Events\CloudEventSerializer
+                serializer: Tkotosz\CloudEventsOutbox\Messenger\CloudEventSerializer
                 options:
                     exchange: { name: events, type: topic }
                     queues: []
@@ -22,6 +22,6 @@ framework:
                         queue_name_pattern: 'hello.delay_%%exchange_name%%_%%routing_key%%_%%delay%%'
             failed:
                 dsn: 'doctrine://default?queue_name=failed&table_name=messenger_messages&auto_setup=false'
-                serializer: PersonalHub\Sdk\Events\CloudEventSerializer
+                serializer: Tkotosz\CloudEventsOutbox\Messenger\CloudEventSerializer
         routing:
-            PersonalHub\Sdk\Events\CloudEventMessage: outbox
+            Tkotosz\CloudEventsOutbox\Messenger\CloudEventMessage: outbox

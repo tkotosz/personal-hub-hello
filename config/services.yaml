@@ -15,7 +15,48 @@ services:
     # The Prometheus bundle's registry, for this service's own gauges.
     Prometheus\CollectorRegistry: '@prometheus_metrics_bundle.collector_registry'
 
-    # The shared package: message handler, serializer, purge, correlation id, log context.
-    PersonalHub\Sdk\:
-        resource: '%kernel.project_dir%/vendor/personal-hub/sdk/src/'
-        exclude: '%kernel.project_dir%/vendor/personal-hub/sdk/src/{GraphQL}'
+    # Every greeting purger (and later ones) runs in PurgeRunner.
+    _instanceof:
+        PersonalHub\Sdk\Purge\Purger:
+            tags: [platform.purger]
+
+    Psr\Clock\ClockInterface:
+        class: Tkotosz\CloudEventsOutbox\SystemClock
+
+    # --- Events (tkotosz/cloudevents-outbox): recorded into the outbox transport in the
+    # change's transaction, forwarded by the worker to the `events` exchange.
+    Tkotosz\CloudEventsOutbox\EventRecorder:
+        arguments:
+            $outbox: '@Tkotosz\CloudEventsOutbox\Messenger\MessengerOutbox'
+            $source: 'hello'
+            $extensionProviders:
+                - '@Tkotosz\CloudEventsOutbox\TraceContext'
+                - '@PersonalHub\Sdk\Correlation\CorrelationIdExtension'
+    Tkotosz\CloudEventsOutbox\TraceContext: ~
+    Tkotosz\CloudEventsOutbox\Messenger\MessengerOutbox:
+        arguments: ['@messenger.default_bus', '@doctrine.dbal.default_connection']
+    Tkotosz\CloudEventsOutbox\Messenger\CloudEventSerializer: ~
+    # From the outbox transport only, so the events it sends are not handled again.
+    Tkotosz\CloudEventsOutbox\Messenger\ForwardToBroker:
+        arguments: ['@messenger.default_bus', 'events', '@logger']
+        tags: [{ name: messenger.message_handler, from_transport: outbox }]
+
+    # --- Platform conventions (tkotosz/personal-hub-sdk)
+    PersonalHub\Sdk\Correlation\CorrelationId: ~
+    PersonalHub\Sdk\Correlation\CorrelationIdExtension: ~
+    PersonalHub\Sdk\Symfony\CorrelationIdListener:
+        tags:
+            - { name: kernel.event_listener, event: kernel.request, method: onRequest, priority: 1000 }
+            - { name: kernel.event_listener, event: kernel.response, method: onResponse }
+            - { name: kernel.event_listener, event: kernel.terminate, method: onTerminate }
+    PersonalHub\Sdk\Logging\LogContext:
+        tags: [monolog.processor]
+    PersonalHub\Sdk\Purge\PurgeRunner:
+        arguments:
+            $purgers: !tagged_iterator platform.purger
+    PersonalHub\Sdk\Purge\PurgeCommand:
+        tags: [console.command]
+    PersonalHub\Sdk\Symfony\PurgeSchedule:
+        tags: [{ scheduler.schedule_provider: { name: default } }]
+    PersonalHub\Sdk\Symfony\PurgeDeletedHandler:
+        tags: [messenger.message_handler]

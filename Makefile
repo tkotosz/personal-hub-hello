@@ -3,8 +3,6 @@ export HOST_UID := $(shell id -u)
 export HOST_GID := $(shell id -g)
 PLATFORM_DIR ?= ../personal-hub
 RUN := docker compose run --rm --no-TTY
-# The shared PHP code is tested in the hello-dev image (same PHP and extensions).
-SDK := docker run --rm -u $(HOST_UID):$(HOST_GID) -e COMPOSER_HOME=/tmp/composer -v $(CURDIR)/sdk/php:/sdk -w /sdk personal-hub/hello-dev sh -c
 
 .PHONY: setup up down logs test lint e2e deploy
 
@@ -21,14 +19,12 @@ down: ## Stop hello (its data stays in the platform's database)
 logs:
 	docker compose logs -f
 
-test: ## PHPUnit for the shared PHP code and hello (hello's tests use its database)
+test: ## PHPUnit (hello's tests use its database)
 	docker compose build -q hello-dev
-	$(SDK) 'composer install -q --no-progress && vendor/bin/phpunit'
 	$(RUN) hello-dev sh -c 'composer install -q --no-progress && vendor/bin/phpunit'
 
 lint: ## PHPStan
 	docker compose build -q hello-dev
-	$(SDK) 'composer install -q --no-progress && vendor/bin/phpstan analyse --no-progress --memory-limit=512M'
 	$(RUN) hello-dev sh -c 'composer install -q --no-progress && vendor/bin/phpstan analyse --no-progress --memory-limit=512M'
 
 e2e: ## Through the platform: create, publish, public query, events, one trace

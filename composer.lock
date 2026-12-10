@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "55d26d6ba2d71da469a2110cc2844835",
+    "content-hash": "cd7fa0ed0b3359919fc842def9c30b0e",
     "packages": [
         {
             "name": "artprima/prometheus-metrics-bundle",
@@ -1790,52 +1790,6 @@
             "published-time": "2026-11-26T01:12:12+00:00"
         },
         {
-            "name": "personal-hub/sdk",
-            "version": "dev-main",
-            "dist": {
-                "type": "path",
-                "url": "/sdk",
-                "reference": "13de8ffdc0fc7d7869d871a29674d293100c80bf"
-            },
-            "require": {
-                "cloudevents/sdk-php": "^1.2",
-                "doctrine/dbal": "^4.5",
-                "monolog/monolog": "^3.0",
-                "open-telemetry/api": "^1.11",
-                "php": ">=8.5",
-                "symfony/amqp-messenger": "^8.1",
-                "symfony/console": "^8.1",
-                "symfony/dependency-injection": "^8.1",
-                "symfony/http-kernel": "^8.1",
-                "symfony/messenger": "^8.1",
-                "symfony/scheduler": "^8.1",
-                "symfony/uid": "^8.1",
-                "webonyx/graphql-php": "^15.39"
-            },
-            "require-dev": {
-                "phpstan/phpstan": "2.4.0",
-                "phpunit/phpunit": "13.5.2"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "PersonalHub\\Sdk\\": "src/"
-                }
-            },
-            "autoload-dev": {
-                "psr-4": {
-                    "PersonalHub\\Sdk\\Tests\\": "tests/"
-                }
-            },
-            "license": [
-                "MIT"
-            ],
-            "description": "What every PHP service of the platform shares and no library provides: the GraphQL federation layer and endpoint, CloudEvents on Symfony Messenger, purging soft-deleted data, correlation ids",
-            "transport-options": {
-                "relative": false
-            }
-        },
-        {
             "name": "php-http/discovery",
             "version": "1.21.0",
             "source": {
@@ -2351,6 +2305,121 @@
             },
             "time": "2023-04-04T09:54:51+00:00",
             "published-time": "2023-04-04T09:55:35+00:00"
+        },
+        {
+            "name": "psr/http-server-handler",
+            "version": "1.0.2",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/php-fig/http-server-handler.git",
+                "reference": "84c4fb66179be4caaf8e97bd239203245302e7d4"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/php-fig/http-server-handler/zipball/84c4fb66179be4caaf8e97bd239203245302e7d4",
+                "reference": "84c4fb66179be4caaf8e97bd239203245302e7d4",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=7.0",
+                "psr/http-message": "^1.0 || ^2.0"
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-master": "1.0.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Psr\\Http\\Server\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "PHP-FIG",
+                    "homepage": "https://www.php-fig.org/"
+                }
+            ],
+            "description": "Common interface for HTTP server-side request handler",
+            "keywords": [
+                "handler",
+                "http",
+                "http-interop",
+                "psr",
+                "psr-15",
+                "psr-7",
+                "request",
+                "response",
+                "server"
+            ],
+            "support": {
+                "source": "https://github.com/php-fig/http-server-handler/tree/1.0.2"
+            },
+            "time": "2023-04-10T20:06:20+00:00",
+            "published-time": "2023-04-10T20:07:30+00:00"
+        },
+        {
+            "name": "psr/http-server-middleware",
+            "version": "1.0.2",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/php-fig/http-server-middleware.git",
+                "reference": "c1481f747daaa6a0782775cd6a8c26a1bf4a3829"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/php-fig/http-server-middleware/zipball/c1481f747daaa6a0782775cd6a8c26a1bf4a3829",
+                "reference": "c1481f747daaa6a0782775cd6a8c26a1bf4a3829",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=7.0",
+                "psr/http-message": "^1.0 || ^2.0",
+                "psr/http-server-handler": "^1.0"
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-master": "1.0.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Psr\\Http\\Server\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "PHP-FIG",
+                    "homepage": "https://www.php-fig.org/"
+                }
+            ],
+            "description": "Common interface for HTTP server-side middleware",
+            "keywords": [
+                "http",
+                "http-interop",
+                "middleware",
+                "psr",
+                "psr-15",
+                "psr-7",
+                "request",
+                "response"
+            ],
+            "support": {
+                "issues": "https://github.com/php-fig/http-server-middleware/issues",
+                "source": "https://github.com/php-fig/http-server-middleware/tree/1.0.2"
+            },
+            "time": "2023-04-11T06:14:47+00:00",
+            "published-time": "2023-04-11T06:15:22+00:00"
         },
         {
             "name": "psr/log",
@@ -6042,6 +6111,152 @@
             "published-time": "2025-06-30T18:37:38+00:00"
         },
         {
+            "name": "tkotosz/cloudevents-outbox",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "/packages/cloudevents-outbox"
+            },
+            "require": {
+                "cloudevents/sdk-php": "^1.2",
+                "open-telemetry/api": "^1.1",
+                "open-telemetry/context": "^1.1",
+                "php": ">=8.4",
+                "psr/clock": "^1.0"
+            },
+            "require-dev": {
+                "doctrine/dbal": "^4.0",
+                "phpstan/phpstan": "^2.4",
+                "phpunit/phpunit": "^13.5",
+                "psr/log": "^2.0 || ^3.0",
+                "symfony/amqp-messenger": "^7.4 || ^8.0",
+                "symfony/messenger": "^7.4 || ^8.0"
+            },
+            "suggest": {
+                "doctrine/dbal": "For MessengerOutbox to refuse events recorded outside a database transaction",
+                "psr/log": "For ForwardToBroker to log what it sends",
+                "symfony/amqp-messenger": "For ForwardToBroker: the event type as the AMQP routing key",
+                "symfony/messenger": "For the Messenger adapter (Tkotosz\\CloudEventsOutbox\\Messenger): the outbox, the serializer and ForwardToBroker"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Tkotosz\\CloudEventsOutbox\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "Tkotosz\\CloudEventsOutbox\\Tests\\": "tests/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "description": "Record CloudEvents through a transactional outbox: framework-free core, Symfony Messenger adapter, trace context carried along",
+            "keywords": [
+                "cloudevents",
+                "events",
+                "messenger",
+                "opentelemetry",
+                "outbox",
+                "transactional outbox"
+            ],
+            "transport-options": {
+                "relative": false
+            }
+        },
+        {
+            "name": "tkotosz/graphql-federation",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "/packages/graphql-federation"
+            },
+            "require": {
+                "php": ">=8.4",
+                "psr/log": "^2.0 || ^3.0",
+                "webonyx/graphql-php": "^15.0"
+            },
+            "require-dev": {
+                "phpstan/phpstan": "^2.4",
+                "phpunit/phpunit": "^13.5"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Tkotosz\\GraphQLFederation\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "Tkotosz\\GraphQLFederation\\Tests\\": "tests/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "description": "Schema-first GraphQL Federation v2 subgraphs on webonyx/graphql-php: your SDL as written, an explicit resolver map, _service and _entities",
+            "keywords": [
+                "federation",
+                "graphql",
+                "schema-first",
+                "subgraph",
+                "webonyx"
+            ],
+            "transport-options": {
+                "relative": false
+            }
+        },
+        {
+            "name": "tkotosz/personal-hub-sdk",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "/packages/personal-hub-sdk"
+            },
+            "require": {
+                "monolog/monolog": "^3.0",
+                "open-telemetry/api": "^1.1",
+                "open-telemetry/context": "^1.1",
+                "php": ">=8.4",
+                "psr/clock": "^1.0",
+                "psr/http-message": "^1.1 || ^2.0",
+                "psr/http-server-middleware": "^1.0",
+                "psr/log": "^2.0 || ^3.0",
+                "symfony/console": "^7.4 || ^8.0",
+                "tkotosz/cloudevents-outbox": "dev-main"
+            },
+            "require-dev": {
+                "nyholm/psr7": "^1.8",
+                "phpstan/phpstan": "^2.4",
+                "phpunit/phpunit": "^13.5",
+                "symfony/http-kernel": "^7.4 || ^8.0",
+                "symfony/scheduler": "^7.4 || ^8.0"
+            },
+            "suggest": {
+                "symfony/http-kernel": "For Symfony\\CorrelationIdListener",
+                "symfony/scheduler": "For Symfony\\PurgeSchedule (and symfony/messenger for its handler)"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "PersonalHub\\Sdk\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "PersonalHub\\Sdk\\Tests\\": "tests/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "description": "What personal-hub services share by convention: list paging, purging soft-deleted data, the correlation id, log fields; framework-free, with Symfony wiring",
+            "transport-options": {
+                "relative": false
+            }
+        },
+        {
             "name": "webonyx/graphql-php",
             "version": "v15.52.5",
             "source": {
@@ -8151,15 +8366,17 @@
     "aliases": [],
     "minimum-stability": "stable",
     "stability-flags": {
-        "personal-hub/sdk": 20
+        "tkotosz/cloudevents-outbox": 20,
+        "tkotosz/graphql-federation": 20,
+        "tkotosz/personal-hub-sdk": 20
     },
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
-        "php": ">=8.5",
         "ext-ctype": "*",
-        "ext-iconv": "*"
+        "ext-iconv": "*",
+        "php": ">=8.5"
     },
-    "platform-dev": [],
+    "platform-dev": {},
     "plugin-api-version": "2.11.0"
 }
