@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "5da997541a3b6cca9a98cbb1910a66a2",
+    "content-hash": "86d2ea2dd02553a76063bd6025a8313b",
     "packages": [
         {
             "name": "artprima/prometheus-metrics-bundle",
@@ -6112,16 +6112,16 @@
         },
         {
             "name": "tkotosz/cloudevents-outbox",
-            "version": "0.1.0",
+            "version": "0.1.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/tkotosz/cloudevents-outbox.git",
-                "reference": "ece9e0a10349788d51e26b5b10dd537a7c8aea90"
+                "reference": "2ea34cb025e3c8bbe348bf937898100e1a1c4c3c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/tkotosz/cloudevents-outbox/zipball/ece9e0a10349788d51e26b5b10dd537a7c8aea90",
-                "reference": "ece9e0a10349788d51e26b5b10dd537a7c8aea90",
+                "url": "https://api.github.com/repos/tkotosz/cloudevents-outbox/zipball/2ea34cb025e3c8bbe348bf937898100e1a1c4c3c",
+                "reference": "2ea34cb025e3c8bbe348bf937898100e1a1c4c3c",
                 "shasum": ""
             },
             "require": {
@@ -6137,6 +6137,7 @@
                 "phpstan/phpstan": "^2.4",
                 "phpunit/phpunit": "^13.5",
                 "psr/log": "^2.0 || ^3.0",
+                "squizlabs/php_codesniffer": "^4.0",
                 "symfony/amqp-messenger": "^7.4 || ^8.0",
                 "symfony/messenger": "^7.4 || ^8.0"
             },
@@ -6166,23 +6167,23 @@
             ],
             "support": {
                 "issues": "https://github.com/tkotosz/cloudevents-outbox/issues",
-                "source": "https://github.com/tkotosz/cloudevents-outbox/tree/0.1.0"
+                "source": "https://github.com/tkotosz/cloudevents-outbox/tree/0.1.1"
             },
-            "time": "2026-12-11T15:41:19+00:00",
-            "published-time": "2026-12-11T15:43:29+00:00"
+            "time": "2026-12-11T17:45:33+00:00",
+            "published-time": "2026-12-11T17:46:30+00:00"
         },
         {
             "name": "tkotosz/graphql-federation",
-            "version": "0.1.0",
+            "version": "0.1.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/tkotosz/graphql-federation.git",
-                "reference": "4e9734fc020eb3d300bbd6e754f84e24d98a7537"
+                "reference": "c161180d2b25e1a1a64dd0423156035cb8b88f64"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/tkotosz/graphql-federation/zipball/4e9734fc020eb3d300bbd6e754f84e24d98a7537",
-                "reference": "4e9734fc020eb3d300bbd6e754f84e24d98a7537",
+                "url": "https://api.github.com/repos/tkotosz/graphql-federation/zipball/c161180d2b25e1a1a64dd0423156035cb8b88f64",
+                "reference": "c161180d2b25e1a1a64dd0423156035cb8b88f64",
                 "shasum": ""
             },
             "require": {
@@ -6192,7 +6193,8 @@
             },
             "require-dev": {
                 "phpstan/phpstan": "^2.4",
-                "phpunit/phpunit": "^13.5"
+                "phpunit/phpunit": "^13.5",
+                "squizlabs/php_codesniffer": "^4.0"
             },
             "type": "library",
             "autoload": {
@@ -6214,10 +6216,10 @@
             ],
             "support": {
                 "issues": "https://github.com/tkotosz/graphql-federation/issues",
-                "source": "https://github.com/tkotosz/graphql-federation/tree/0.1.0"
+                "source": "https://github.com/tkotosz/graphql-federation/tree/0.1.1"
             },
-            "time": "2026-12-11T15:42:15+00:00",
-            "published-time": "2026-12-11T15:52:02+00:00"
+            "time": "2026-12-11T17:45:31+00:00",
+            "published-time": "2026-12-11T17:47:06+00:00"
         },
         {
             "name": "tkotosz/personal-hub-sdk",
