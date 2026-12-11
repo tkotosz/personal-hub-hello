@@ -24,7 +24,7 @@ x-environment: &environment
 services:
   # Runs the migrations and declares the events exchange, then exits; hello starts after it.
   hello-migrate:
-    build: { context: ., target: prod, additional_contexts: { sdk: sdk/php } }
+    build: { context: ., target: prod }
     image: ${IMAGE_NAME_PREFIX:-personal-hub/}hello:${IMAGE_TAG:-latest}
     command: sh -c 'bin/console doctrine:migrations:migrate --no-interaction --allow-no-migration && bin/console messenger:setup-transports events'
     environment: *environment
@@ -62,7 +62,7 @@ services:
 
   # One-off: tests and static analysis against the mounted source (make test / make lint).
   hello-dev:
-    build: { context: ., target: dev, additional_contexts: { sdk: sdk/php } }
+    build: { context: ., target: dev }
     image: personal-hub/hello-dev
     profiles: [tools]
     user: ${HOST_UID:-1000}:${HOST_GID:-1000}
@@ -72,7 +72,6 @@ services:
       COMPOSER_HOME: /tmp/composer
     volumes:
       - .:/app
-      - ./sdk/php:/sdk
     logging: *logging
 
   # One-off: the end-to-end check through the platform (make e2e).

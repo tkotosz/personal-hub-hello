@@ -3,5 +3,4 @@
 .env.*
 vendor
 var
-sdk/php/vendor
 tests/e2e

@@ -6,12 +6,10 @@ ENV APP_ENV=prod SERVER_NAME=":8080" COMPOSER_ALLOW_SUPERUSER=1
 WORKDIR /app
 
 FROM base AS dev
-# Used for scaffolding and tests: source and sdk are mounted, dependencies include dev tools.
+# Used for scaffolding and tests: the source is mounted, dependencies include dev tools.
 ENV APP_ENV=dev
 
 FROM base AS prod
-# The shared package (Compose passes sdk/php as the "sdk" build context).
-COPY --from=sdk . /sdk
 COPY composer.json composer.lock symfony.lock ./
 RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist --no-progress
 COPY . .

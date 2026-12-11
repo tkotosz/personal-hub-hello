@@ -12,8 +12,8 @@ personal-hub must be running beside this repository (`../personal-hub`, or `PLAT
 - `make up` — creates `.env` (app secret; database and broker user through personal-hub's
   `bin/add-service`), builds, starts hello on the platform's network, composes the gateways'
   schemas. `make down` stops it (its data stays in the platform's database).
-- `make test` — PHPUnit for `sdk/php` and hello (hello's tests use its database, in
-  transactions that are rolled back).
+- `make test` — PHPUnit (hello's tests use its database, in transactions that are rolled
+  back).
 - `make lint` — PHPStan.
 - `make e2e` — through the platform: create and publish a greeting with the private API, read
   it with the public API, its events on the broker, one trace.
@@ -26,9 +26,11 @@ The greetings screens are in personal-hub's admin app (services have no UI).
 
 - The service: `src/`, `config/`, `schema/` (its admin and public GraphQL schema files),
   `migrations/`, `tests/`.
-- `sdk/php/`: what PHP services share and no maintained library offers (federation layer,
-  GraphQL endpoint, CloudEvents on Messenger, purge, correlation ids). A Composer path package
-  (mounted or copied at `/sdk`); it becomes separate packages when a second PHP service needs it.
+- Shared code comes from three packages on Packagist: `tkotosz/graphql-federation` (the
+  subgraph), `tkotosz/cloudevents-outbox` (events through the outbox, Messenger adapter) and
+  `tkotosz/personal-hub-sdk` (paging, purge, correlation id, log fields). `config/services.yaml`
+  wires them explicitly; `src/Events/CorrelationIdExtension.php` puts the correlation id on
+  every recorded event.
 - `compose.yaml`: hello's containers on the platform's network (`personal-hub_default`), with
   the labels that announce its subgraphs (`personal-hub.subgraph*`) and metrics
   (`personal-hub.metrics`).

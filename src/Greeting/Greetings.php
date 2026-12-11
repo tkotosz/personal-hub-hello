@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Greeting;
 
-use PersonalHub\Sdk\Events\EventRecorder;
+use Tkotosz\CloudEventsOutbox\EventRecorder;
 use Doctrine\DBAL\Connection;
 use Symfony\Component\Uid\Uuid;
 

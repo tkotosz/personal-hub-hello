@@ -4,11 +4,10 @@ declare(strict_types=1);
 
 namespace App\Greeting;
 
-use PersonalHub\Sdk\GraphQL\Endpoint;
-use PersonalHub\Sdk\GraphQL\Federation;
 use Psr\Log\LoggerInterface;
+use Tkotosz\GraphQLFederation\Subgraph;
 
-/** The two GraphQL endpoints of this service: schema file + resolver map each. */
+/** The two GraphQL subgraphs of this service: schema file + resolver map each. */
 final class GreetingSchemas
 {
     public function __construct(
@@ -19,14 +18,11 @@ final class GreetingSchemas
     ) {
     }
 
-    public function admin(): Endpoint
+    public function admin(): Subgraph
     {
         $sdl = (string) file_get_contents($this->schemaDir . '/admin.graphql');
 
-        return new Endpoint($sdl, [
-            ...Federation::resolvers($sdl, [
-                'Greeting' => fn (array $key): ?array => $this->queries->adminFind((string) $key['id']),
-            ]),
+        return new Subgraph($sdl, [
             'Query.greetings' => fn ($root, array $args): array => $this->queries->adminList($args['first'] ?? null, $args['after'] ?? null),
             'Query.greeting' => fn ($root, array $args): ?array => $this->queries->adminFind($args['id']),
             'Mutation.createGreeting' => fn ($root, array $args): array => $this->greetings->create($args['input']['message']),
@@ -35,18 +31,19 @@ final class GreetingSchemas
             'Mutation.deleteGreeting' => fn ($root, array $args): array => $this->greetings->delete($args['id']),
             'Mutation.restoreGreeting' => fn ($root, array $args): array => $this->greetings->restore($args['id']),
             'Query.deletedGreetings' => fn ($root, array $args): array => $this->queries->deletedList($args['first'] ?? null, $args['after'] ?? null),
+        ], [
+            'Greeting' => fn (array $key): ?array => $this->queries->adminFind((string) $key['id']),
         ], $this->logger);
     }
 
-    public function public(): Endpoint
+    public function public(): Subgraph
     {
         $sdl = (string) file_get_contents($this->schemaDir . '/public.graphql');
 
-        return new Endpoint($sdl, [
-            ...Federation::resolvers($sdl, [
-                'PublicGreeting' => fn (array $key): ?array => $this->queries->publicFind((string) $key['id']),
-            ]),
+        return new Subgraph($sdl, [
             'Query.publicGreetings' => fn ($root, array $args): array => $this->queries->publicList($args['first'] ?? null, $args['after'] ?? null),
+        ], [
+            'PublicGreeting' => fn (array $key): ?array => $this->queries->publicFind((string) $key['id']),
         ], $this->logger);
     }
 }

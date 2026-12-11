@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Greeting;
 
 use Doctrine\DBAL\Connection;
-use PersonalHub\Sdk\Events\EventRecorder;
+use Tkotosz\CloudEventsOutbox\EventRecorder;
 use PersonalHub\Sdk\Purge\Purger;
 
 /** Greetings deleted before the cutoff are removed for good. */
