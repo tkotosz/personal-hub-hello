@@ -28,9 +28,9 @@
         "symfony/scheduler": "8.1.*",
         "symfony/uid": "8.1.*",
         "symfony/yaml": "8.1.*",
-        "tkotosz/cloudevents-outbox": "dev-main",
-        "tkotosz/graphql-federation": "dev-main",
-        "tkotosz/personal-hub-sdk": "dev-main",
+        "tkotosz/cloudevents-outbox": "0.1.0",
+        "tkotosz/graphql-federation": "0.1.0",
+        "tkotosz/personal-hub-sdk": "0.1.0",
         "webonyx/graphql-php": "^15.39"
     },
     "require-dev": {
@@ -92,37 +92,5 @@
             "disable_dotenv": true
         }
     },
-    "description": "hello: the first domain service; proves the service contract end to end",
-    "repositories": [
-        {
-            "type": "path",
-            "url": "/packages/graphql-federation",
-            "options": {
-                "reference": "none",
-                "versions": {
-                    "tkotosz/graphql-federation": "dev-main"
-                }
-            }
-        },
-        {
-            "type": "path",
-            "url": "/packages/cloudevents-outbox",
-            "options": {
-                "reference": "none",
-                "versions": {
-                    "tkotosz/cloudevents-outbox": "dev-main"
-                }
-            }
-        },
-        {
-            "type": "path",
-            "url": "/packages/personal-hub-sdk",
-            "options": {
-                "reference": "none",
-                "versions": {
-                    "tkotosz/personal-hub-sdk": "dev-main"
-                }
-            }
-        }
-    ]
+    "description": "hello: the first domain service; proves the service contract end to end"
 }

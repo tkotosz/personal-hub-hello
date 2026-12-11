@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "cd7fa0ed0b3359919fc842def9c30b0e",
+    "content-hash": "5da997541a3b6cca9a98cbb1910a66a2",
     "packages": [
         {
             "name": "artprima/prometheus-metrics-bundle",
@@ -6112,10 +6112,17 @@
         },
         {
             "name": "tkotosz/cloudevents-outbox",
-            "version": "dev-main",
+            "version": "0.1.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/tkotosz/cloudevents-outbox.git",
+                "reference": "ece9e0a10349788d51e26b5b10dd537a7c8aea90"
+            },
             "dist": {
-                "type": "path",
-                "url": "/packages/cloudevents-outbox"
+                "type": "zip",
+                "url": "https://api.github.com/repos/tkotosz/cloudevents-outbox/zipball/ece9e0a10349788d51e26b5b10dd537a7c8aea90",
+                "reference": "ece9e0a10349788d51e26b5b10dd537a7c8aea90",
+                "shasum": ""
             },
             "require": {
                 "cloudevents/sdk-php": "^1.2",
@@ -6126,6 +6133,7 @@
             },
             "require-dev": {
                 "doctrine/dbal": "^4.0",
+                "open-telemetry/sdk": "^1.5",
                 "phpstan/phpstan": "^2.4",
                 "phpunit/phpunit": "^13.5",
                 "psr/log": "^2.0 || ^3.0",
@@ -6134,7 +6142,6 @@
             },
             "suggest": {
                 "doctrine/dbal": "For MessengerOutbox to refuse events recorded outside a database transaction",
-                "psr/log": "For ForwardToBroker to log what it sends",
                 "symfony/amqp-messenger": "For ForwardToBroker: the event type as the AMQP routing key",
                 "symfony/messenger": "For the Messenger adapter (Tkotosz\\CloudEventsOutbox\\Messenger): the outbox, the serializer and ForwardToBroker"
             },
@@ -6144,38 +6151,44 @@
                     "Tkotosz\\CloudEventsOutbox\\": "src/"
                 }
             },
-            "autoload-dev": {
-                "psr-4": {
-                    "Tkotosz\\CloudEventsOutbox\\Tests\\": "tests/"
-                }
-            },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
             "description": "Record CloudEvents through a transactional outbox: framework-free core, Symfony Messenger adapter, trace context carried along",
             "keywords": [
+                "Messenger",
                 "cloudevents",
                 "events",
-                "messenger",
                 "opentelemetry",
                 "outbox",
                 "transactional outbox"
             ],
-            "transport-options": {
-                "relative": false
-            }
+            "support": {
+                "issues": "https://github.com/tkotosz/cloudevents-outbox/issues",
+                "source": "https://github.com/tkotosz/cloudevents-outbox/tree/0.1.0"
+            },
+            "time": "2026-12-11T15:41:19+00:00",
+            "published-time": "2026-12-11T15:43:29+00:00"
         },
         {
             "name": "tkotosz/graphql-federation",
-            "version": "dev-main",
+            "version": "0.1.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/tkotosz/graphql-federation.git",
+                "reference": "4e9734fc020eb3d300bbd6e754f84e24d98a7537"
+            },
             "dist": {
-                "type": "path",
-                "url": "/packages/graphql-federation"
+                "type": "zip",
+                "url": "https://api.github.com/repos/tkotosz/graphql-federation/zipball/4e9734fc020eb3d300bbd6e754f84e24d98a7537",
+                "reference": "4e9734fc020eb3d300bbd6e754f84e24d98a7537",
+                "shasum": ""
             },
             "require": {
                 "php": ">=8.4",
                 "psr/log": "^2.0 || ^3.0",
-                "webonyx/graphql-php": "^15.0"
+                "webonyx/graphql-php": "^15.32.3"
             },
             "require-dev": {
                 "phpstan/phpstan": "^2.4",
@@ -6187,32 +6200,38 @@
                     "Tkotosz\\GraphQLFederation\\": "src/"
                 }
             },
-            "autoload-dev": {
-                "psr-4": {
-                    "Tkotosz\\GraphQLFederation\\Tests\\": "tests/"
-                }
-            },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
             "description": "Schema-first GraphQL Federation v2 subgraphs on webonyx/graphql-php: your SDL as written, an explicit resolver map, _service and _entities",
             "keywords": [
-                "federation",
+                "Federation",
                 "graphql",
                 "schema-first",
                 "subgraph",
                 "webonyx"
             ],
-            "transport-options": {
-                "relative": false
-            }
+            "support": {
+                "issues": "https://github.com/tkotosz/graphql-federation/issues",
+                "source": "https://github.com/tkotosz/graphql-federation/tree/0.1.0"
+            },
+            "time": "2026-12-11T15:42:15+00:00",
+            "published-time": "2026-12-11T15:52:02+00:00"
         },
         {
             "name": "tkotosz/personal-hub-sdk",
-            "version": "dev-main",
+            "version": "0.1.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/tkotosz/personal-hub-sdk.git",
+                "reference": "619d263c2777fcd4a550a0a4ff28978853e2b664"
+            },
             "dist": {
-                "type": "path",
-                "url": "/packages/personal-hub-sdk"
+                "type": "zip",
+                "url": "https://api.github.com/repos/tkotosz/personal-hub-sdk/zipball/619d263c2777fcd4a550a0a4ff28978853e2b664",
+                "reference": "619d263c2777fcd4a550a0a4ff28978853e2b664",
+                "shasum": ""
             },
             "require": {
                 "monolog/monolog": "^3.0",
@@ -6243,11 +6262,7 @@
                     "PersonalHub\\Sdk\\": "src/"
                 }
             },
-            "autoload-dev": {
-                "psr-4": {
-                    "PersonalHub\\Sdk\\Tests\\": "tests/"
-                }
-            },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -6260,9 +6275,12 @@
                 "soft delete",
                 "symfony"
             ],
-            "transport-options": {
-                "relative": false
-            }
+            "support": {
+                "issues": "https://github.com/tkotosz/personal-hub-sdk/issues",
+                "source": "https://github.com/tkotosz/personal-hub-sdk/tree/0.1.0"
+            },
+            "time": "2026-12-11T16:15:44+00:00",
+            "published-time": "2026-12-11T16:44:27+00:00"
         },
         {
             "name": "webonyx/graphql-php",
@@ -8373,11 +8391,7 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {
-        "tkotosz/cloudevents-outbox": 20,
-        "tkotosz/graphql-federation": 20,
-        "tkotosz/personal-hub-sdk": 20
-    },
+    "stability-flags": {},
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {

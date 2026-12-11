@@ -33,7 +33,6 @@ jobs:
         with:
           context: .
           target: prod
-          build-contexts: sdk=sdk/php
           platforms: linux/amd64
           push: true
           tags: |

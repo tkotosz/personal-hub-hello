@@ -26,13 +26,11 @@ The greetings screens are in personal-hub's admin app (services have no UI).
 
 - The service: `src/`, `config/`, `schema/` (its admin and public GraphQL schema files),
   `migrations/`, `tests/`.
-- Shared code comes from three packages: `tkotosz/graphql-federation` (the subgraph),
-  `tkotosz/cloudevents-outbox` (events through the outbox, Messenger adapter) and
+- Shared code comes from three packages on Packagist: `tkotosz/graphql-federation` (the
+  subgraph), `tkotosz/cloudevents-outbox` (events through the outbox, Messenger adapter) and
   `tkotosz/personal-hub-sdk` (paging, purge, correlation id, log fields). `config/services.yaml`
-  wires them explicitly. Until they are published, Composer takes them from `/packages/<name>`
-  (path repositories): Compose passes `../../php-packages-project/graphql-federation`,
-  `../../php-packages-project/cloudevents-outbox` and `../personal-hub-sdk` as build contexts
-  and mounts them into hello-dev, so those folders must exist beside this repository.
+  wires them explicitly; `src/Events/CorrelationIdExtension.php` puts the correlation id on
+  every recorded event.
 - `compose.yaml`: hello's containers on the platform's network (`personal-hub_default`), with
   the labels that announce its subgraphs (`personal-hub.subgraph*`) and metrics
   (`personal-hub.metrics`).
