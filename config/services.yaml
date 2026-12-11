@@ -31,7 +31,7 @@ services:
             $source: 'hello'
             $extensionProviders:
                 - '@Tkotosz\CloudEventsOutbox\TraceContext'
-                - '@PersonalHub\Sdk\Correlation\CorrelationIdExtension'
+                - '@App\Events\CorrelationIdExtension'
     Tkotosz\CloudEventsOutbox\TraceContext: ~
     Tkotosz\CloudEventsOutbox\Messenger\MessengerOutbox:
         arguments: ['@messenger.default_bus', '@doctrine.dbal.default_connection']
@@ -43,7 +43,6 @@ services:
 
     # --- Platform conventions (tkotosz/personal-hub-sdk)
     PersonalHub\Sdk\Correlation\CorrelationId: ~
-    PersonalHub\Sdk\Correlation\CorrelationIdExtension: ~
     PersonalHub\Sdk\Symfony\CorrelationIdListener:
         tags:
             - { name: kernel.event_listener, event: kernel.request, method: onRequest, priority: 1000 }
