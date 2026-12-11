@@ -34,6 +34,9 @@ The greetings screens are in personal-hub's admin app (services have no UI).
 - `compose.yaml`: hello's containers on the platform's network (`personal-hub_default`), with
   the labels that announce its subgraphs (`personal-hub.subgraph*`) and metrics
   (`personal-hub.metrics`).
+- `.github/workflows/`: `ci.yml` runs the tests and PHPStan on every pull request (the dev image
+  against PostgreSQL; `make e2e` stays local, it needs the platform); `image.yml` builds and
+  pushes the image on every push to main, which `make deploy` waits for.
 
 ## Rules that are easy to break
 
