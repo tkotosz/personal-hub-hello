@@ -16,4 +16,5 @@ make lint    # PHPStan
 make e2e     # through the platform: create, publish, public query, events, one trace
 ```
 
-The greetings screens are in personal-hub's admin app at https://admin.localhost.
+The greetings screens are in the admin app (`personal-hub-admin`) at https://admin.localhost; the
+tools for Claude are in `mcp-tools/`.

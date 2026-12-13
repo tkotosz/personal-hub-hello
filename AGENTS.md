@@ -20,7 +20,10 @@ personal-hub must be running beside this repository (`../personal-hub`, or `PLAT
 - `make deploy` — deploys the latest `main` commit to the server once GitHub Actions has
   pushed its image (needs personal-hub's `.env.production` and the deploy key).
 
-The greetings screens are in personal-hub's admin app (services have no UI).
+The greetings screens are in the admin app (`personal-hub-admin`; services have no UI). Its tools
+for Claude are `mcp-tools/admin.graphql` and `mcp-tools/public.graphql`, served at
+`GET /mcp-tools/<variant>.graphql` (`McpToolsController`; label `personal-hub.mcp-tools`,
+personal-hub's `contract/mcp-tools.md`).
 
 ## Layout
 
