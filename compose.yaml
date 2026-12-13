@@ -40,6 +40,8 @@ services:
       personal-hub.subgraph: hello
       personal-hub.subgraph.admin: http://hello:8080/graphql/admin
       personal-hub.subgraph.public: http://hello:8080/graphql/public
+      # Its MCP tool files (GET /mcp-tools/<variant>.graphql), collected by the platform.
+      personal-hub.mcp-tools: admin,public
       # Its /metrics port, for the platform's collector.
       personal-hub.metrics: "8080"
     depends_on:
