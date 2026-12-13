@@ -46,6 +46,10 @@ services:
       personal-hub.mcp-tools: admin,public
       # Its /metrics port, for the platform's collector.
       personal-hub.metrics: "8080"
+      # What it is, the events it publishes (personal-hub contract/labels.md), for bin/diagram
+      # and contract-verify.
+      personal-hub.description: "The example service: greetings"
+      personal-hub.events.publishes: "hello.greeting.*"
     depends_on:
       hello-migrate: { condition: service_completed_successfully }
     # Scratch space in memory (personal-hub contract: temporary files).
