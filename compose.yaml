@@ -29,6 +29,8 @@ services:
     command: sh -c 'bin/console doctrine:migrations:migrate --no-interaction --allow-no-migration && bin/console messenger:setup-transports events'
     environment: *environment
     healthcheck: { disable: true }
+    # Scratch space in memory (personal-hub contract: temporary files).
+    tmpfs: [/tmp]
     logging: *logging
 
   hello:
@@ -40,10 +42,14 @@ services:
       personal-hub.subgraph: hello
       personal-hub.subgraph.admin: http://hello:8080/graphql/admin
       personal-hub.subgraph.public: http://hello:8080/graphql/public
+      # Its MCP tool files (GET /mcp-tools/<variant>.graphql), collected by the platform.
+      personal-hub.mcp-tools: admin,public
       # Its /metrics port, for the platform's collector.
       personal-hub.metrics: "8080"
     depends_on:
       hello-migrate: { condition: service_completed_successfully }
+    # Scratch space in memory (personal-hub contract: temporary files).
+    tmpfs: [/tmp]
     logging: *logging
 
   # Sends outbox events to the broker and runs the service's scheduled jobs.
@@ -58,6 +64,8 @@ services:
     healthcheck: { disable: true }
     depends_on:
       hello-migrate: { condition: service_completed_successfully }
+    # Scratch space in memory (personal-hub contract: temporary files).
+    tmpfs: [/tmp]
     logging: *logging
 
   # One-off: tests and static analysis against the mounted source (make test / make lint).
