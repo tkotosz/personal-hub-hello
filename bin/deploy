@@ -4,6 +4,9 @@
 # app secret there, copies compose.yaml to /opt/services/hello/, pulls and starts it, then
 # lets the platform compose the gateways' schemas. Reads the server's address and the deploy
 # key from personal-hub's .env.production.
+#
+# ACCEPT_BREAKING=1 bin/deploy lets breaking schema changes through on purpose (personal-hub's
+# bin/schema-check and bin/compose-schema, with --accept-breaking).
 set -eu
 cd "$(dirname "$0")/.."
 platform=${PLATFORM_DIR:-../personal-hub}
@@ -30,10 +33,16 @@ ssh_ "set -e; mkdir -p /opt/services/hello
     /opt/personal-hub/bin/add-service hello /opt/services/hello/.env
   fi"
 
+# The commit's schema checked against the live APIs before anything changes on the server
+# (personal-hub's bin/schema-check, run by the schema registry): a breaking change, or one that
+# breaks an MCP tool or a public operation, stops the deploy here.
+accept=${ACCEPT_BREAKING:+--accept-breaking}
+git archive "$commit" schema mcp-tools | ssh_ "/opt/personal-hub/bin/schema-check hello $accept"
+
 git show "$commit:compose.yaml" | ssh_ 'cat > /opt/services/hello/compose.yaml'
 ssh_ "set -e; cd /opt/services/hello
   sed -i 's/^IMAGE_TAG=.*/IMAGE_TAG=$commit/' .env
   docker compose pull -q hello hello-migrate hello-worker
   docker compose up -d --no-build --wait --remove-orphans hello hello-migrate hello-worker
-  /opt/personal-hub/bin/compose-schema
+  /opt/personal-hub/bin/compose-schema $accept
   docker compose ps --format 'table {{.Service}}\t{{.Status}}'"
