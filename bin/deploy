@@ -3,7 +3,8 @@
 # has pushed its image to Docker Hub, makes sure the service has its database, broker user and
 # app secret there, copies compose.yaml to /opt/services/hello/, pulls and starts it, then
 # lets the platform compose the gateways' schemas. Reads the server's address and the deploy
-# key from personal-hub's .env.production.
+# key from personal-hub's .env.production. Needs `gh` logged in (to start the image build when
+# the commit has none, as after a Dependabot auto-merge).
 #
 # ACCEPT_BREAKING=1 bin/deploy lets breaking schema changes through on purpose (personal-hub's
 # bin/schema-check and bin/compose-schema, with --accept-breaking).
@@ -21,7 +22,15 @@ tries=0
 until curl -sf -o /dev/null "https://hub.docker.com/v2/repositories/tkotosz/personal-hub-hello/tags/$commit"; do
   tries=$((tries + 1))
   if [ "$tries" -gt 60 ]; then echo "tkotosz/personal-hub-hello:$commit is not on Docker Hub after 20 minutes" >&2; exit 1; fi
-  [ "$tries" -eq 1 ] && echo "Waiting for tkotosz/personal-hub-hello:$commit on Docker Hub…"
+  if [ "$tries" -eq 1 ]; then
+    echo "Waiting for tkotosz/personal-hub-hello:$commit on Docker Hub…"
+    # A merge by Dependabot's auto-merge starts no workflow, so its commit gets no image by
+    # itself: start the image workflow for main if no run of this commit is under way.
+    if [ -z "$(gh run list --repo tkotosz/personal-hub-hello --workflow image.yml --commit "$commit" --json status -q '.[] | select(.status != "completed") | .status')" ]; then
+      echo "No image build for $commit under way: starting one."
+      gh workflow run image.yml --ref main --repo tkotosz/personal-hub-hello
+    fi
+  fi
   sleep 20
 done
 
