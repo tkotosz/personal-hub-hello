@@ -1,7 +1,7 @@
 # Tests and static analysis on every pull request and push to main: the same dev image as
 # `make test` / `make lint`, against a PostgreSQL service with hello's migrations applied. The
 # message broker is not needed: events go to the outbox table, and nothing in the tests sends
-# them on. The end-to-end check needs the whole platform and stays local (`make e2e`).
+# them on. A release runs them again (release.yml).
 
 name: CI
 
@@ -9,6 +9,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_call:
   workflow_dispatch:
   # Daily run: an advisory published since composer.lock was written fails the audit
   schedule:

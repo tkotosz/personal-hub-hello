@@ -1,34 +1,18 @@
-# hello's tasks. Needs personal-hub running beside it (../personal-hub, or PLATFORM_DIR).
+# hello's tasks. They need only Docker.
 export HOST_UID := $(shell id -u)
 export HOST_GID := $(shell id -g)
-PLATFORM_DIR ?= ../personal-hub
-RUN := docker compose run --rm --no-TTY
+TEST := docker compose -f compose.test.yaml
 
-.PHONY: setup up down logs test lint e2e deploy
+.PHONY: test lint image
 
-setup: ## Create .env, hello's database and broker user (in the running platform)
-	PLATFORM_DIR=$(PLATFORM_DIR) bin/setup
-
-up: setup ## Build and start hello next to the platform, then compose the gateways' schemas
-	docker compose up -d --build --wait hello hello-migrate hello-worker
-	$(MAKE) -C $(PLATFORM_DIR) compose-schema
-
-down: ## Stop hello (its data stays in the platform's database)
-	docker compose down
-
-logs:
-	docker compose logs -f
-
-test: ## PHPUnit (hello's tests use its database)
-	docker compose build -q hello-dev
-	$(RUN) hello-dev sh -c 'composer install -q --no-progress && vendor/bin/phpunit'
+test: ## PHPUnit, with a PostgreSQL of its own
+	$(TEST) build -q hello-test
+	$(TEST) run --rm --no-TTY hello-test sh -ec 'composer install -q --no-progress; bin/console doctrine:migrations:migrate -q --no-interaction --allow-no-migration; vendor/bin/phpunit'; \
+	status=$$?; $(TEST) down -v >/dev/null 2>&1; exit $$status
 
 lint: ## PHPStan
-	docker compose build -q hello-dev
-	$(RUN) hello-dev sh -c 'composer install -q --no-progress && vendor/bin/phpstan analyse --no-progress --memory-limit=512M'
+	$(TEST) build -q hello-test
+	$(TEST) run --rm --no-TTY --no-deps hello-test sh -ec 'composer install -q --no-progress; vendor/bin/phpstan analyse --no-progress --memory-limit=512M'
 
-e2e: ## Through the platform: create, publish, public query, events, one trace
-	$(RUN) --build e2e
-
-deploy: ## Deploy the latest main commit to the server once its image is on Docker Hub
-	PLATFORM_DIR=$(PLATFORM_DIR) bin/deploy
+image: ## Build the production image, as a release does
+	docker build --target prod -t tkotosz/personal-hub-hello:dev .
