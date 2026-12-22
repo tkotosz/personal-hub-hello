@@ -3,4 +3,4 @@
 .env.*
 vendor
 var
-tests/e2e
+tests
