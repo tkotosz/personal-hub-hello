@@ -12,7 +12,7 @@ test: ## PHPUnit, with a PostgreSQL of its own
 
 lint: ## PHPStan
 	$(TEST) build -q hello-test
-	$(TEST) run --rm --no-TTY --no-deps hello-test sh -ec 'composer install -q --no-progress; vendor/bin/phpstan analyse --no-progress --memory-limit=512M'
+	$(TEST) run --rm --no-TTY hello-lint sh -ec 'composer install -q --no-progress; vendor/bin/phpstan analyse --no-progress --memory-limit=512M'
 
 image: ## Build the production image, as a release does
 	docker build --target prod -t tkotosz/personal-hub-hello:dev .
